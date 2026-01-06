@@ -77,11 +77,6 @@ export const AnimatedBeam = ({
           toRect.height / 2 +
           endYOffset;
 
-        const controlX = startX - curvature;
-        const controlY = startY;
-        const controlX2 = endX + curvature;
-        const controlY2 = endY;
-
         let d = `M ${startX},${startY} Q ${
           (startX + endX) / 2
         } ${(startY + endY) / 2 + curvature} ${endX},${endY}`;
@@ -91,9 +86,8 @@ export const AnimatedBeam = ({
     };
 
     const resizeObserver = new ResizeObserver((entries) => {
-      for (let entry of entries) {
-        updatePath();
-      }
+      // Just check if we have entries, triggering the update
+      if (entries.length > 0) updatePath();
     });
 
     if (containerRef.current) {

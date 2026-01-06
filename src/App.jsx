@@ -7,12 +7,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Work from './pages/Work';
 import Admin from './pages/Admin';
-
-const Placeholder = ({ title }) => (
-  <div className="min-h-[50vh] flex items-center justify-center text-3xl font-bold text-gray-300 pt-32">
-    {title} Page Coming Soon
-  </div>
-);
+import Placeholder from './components/Placeholder';
 
 function App() {
   return (

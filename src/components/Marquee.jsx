@@ -14,25 +14,6 @@ const Marquee = () => {
     { text: "HARDWARE", icon: Cpu }
   ];
 
-  const MarqueeContent = () => (
-    <div className="flex items-center gap-12 shrink-0 pr-12">
-      {services.map((item, index) => {
-        const Icon = item.icon;
-        return (
-          <React.Fragment key={index}>
-            {/* The Text */}
-            <span className="text-xl md:text-2xl font-bold uppercase tracking-widest font-mono text-white">
-              {item.text}
-            </span>
-            
-            {/* The Tech Icon (Replaces the Star) */}
-            <Icon className="text-lime-300 w-6 h-6 shrink-0 opacity-80" />
-          </React.Fragment>
-        );
-      })}
-    </div>
-  );
-
   return (
     <div className="relative w-full z-[60]">
       
@@ -50,17 +31,36 @@ const Marquee = () => {
            - 'group-hover:[animation-play-state:paused]': This MAGICALLY stops the text when you hover anywhere on the strip.
         */}
         <div className="animate-marquee flex items-center whitespace-nowrap text-white group-hover:[animation-play-state:paused]">
-          <MarqueeContent />
+          <MarqueeContent services={services} />
         </div>
         
         {/* Duplicate content for seamless infinite loop */}
         <div className="animate-marquee flex items-center whitespace-nowrap text-white group-hover:[animation-play-state:paused]" aria-hidden="true">
-          <MarqueeContent />
+          <MarqueeContent services={services} />
         </div>
 
       </div>
     </div>
   );
 };
+
+const MarqueeContent = ({ services }) => (
+  <div className="flex items-center gap-12 shrink-0 pr-12">
+    {services.map((item, index) => {
+      const Icon = item.icon;
+      return (
+        <React.Fragment key={index}>
+          {/* The Text */}
+          <span className="text-xl md:text-2xl font-bold uppercase tracking-widest font-mono text-white">
+            {item.text}
+          </span>
+
+          {/* The Tech Icon (Replaces the Star) */}
+          <Icon className="text-lime-300 w-6 h-6 shrink-0 opacity-80" />
+        </React.Fragment>
+      );
+    })}
+  </div>
+);
 
 export default Marquee;

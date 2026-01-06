@@ -2,6 +2,7 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 
 const ProjectContext = createContext();
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useProjects = () => useContext(ProjectContext);
 
 export const ProjectProvider = ({ children }) => {
@@ -42,23 +43,32 @@ export const ProjectProvider = ({ children }) => {
   ];
 
   const [projects, setProjects] = useState(() => {
-    // Check local storage for existing data
-    const saved = localStorage.getItem('myProjects');
-    const savedVersion = localStorage.getItem('projectsVersion');
+    try {
+      // Check local storage for existing data
+      const saved = localStorage.getItem('myProjects');
+      const savedVersion = localStorage.getItem('projectsVersion');
 
-    // ONLY use saved data if it matches Version 3
-    if (saved && savedVersion === CURRENT_VERSION) {
-      return JSON.parse(saved);
-    } else {
-      // Otherwise, load the new default images
+      // ONLY use saved data if it matches Version 3
+      if (saved && savedVersion === CURRENT_VERSION) {
+        return JSON.parse(saved);
+      } else {
+        // Otherwise, load the new default images
+        return defaultProjects;
+      }
+    } catch (e) {
+      console.error('Failed to parse projects from local storage:', e);
       return defaultProjects;
     }
   });
 
   // Save data whenever it changes
   useEffect(() => {
-    localStorage.setItem('myProjects', JSON.stringify(projects));
-    localStorage.setItem('projectsVersion', CURRENT_VERSION);
+    try {
+      localStorage.setItem('myProjects', JSON.stringify(projects));
+      localStorage.setItem('projectsVersion', CURRENT_VERSION);
+    } catch (e) {
+      console.error('Failed to save projects to local storage:', e);
+    }
   }, [projects]);
 
   const addProject = (newProject) => {
