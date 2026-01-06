@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fixed: Removed debug red background */
+body {
+  background-color: white;
+  color: #111;
+}
