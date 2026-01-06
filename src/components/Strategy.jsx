@@ -40,8 +40,8 @@ const Strategy = () => {
             strategy solutions
           </h2>
           <p className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
-            Let's craft effective digital marketing strategies that connect your brand 
-            with the right audience. Together, we'll drive measurable results.
+            Let&apos;s craft effective digital marketing strategies that connect your brand
+            with the right audience. Together, we&apos;ll drive measurable results.
           </p>
         </div>
 

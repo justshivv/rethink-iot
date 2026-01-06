@@ -11,13 +11,13 @@ const Services = () => {
           {/* LEFT SIDE: HEADLINE & TEXT */}
           <div className="w-full xl:w-1/3 xl:sticky xl:top-32">
             <h2 className="text-5xl md:text-7xl font-bold text-[#111] tracking-tight leading-[1.1] mb-8">
-              Here's What <br />
+              Here&apos;s What <br />
               I Can Do To <br />
               Help You.
             </h2>
             
             <p className="text-gray-500 text-lg md:text-xl leading-relaxed max-w-md">
-              I offer creative support in areas where you need it most—whether it's designing a new product or building a robust web application.
+              I offer creative support in areas where you need it most—whether it&apos;s designing a new product or building a robust web application.
             </p>
           </div>
 
@@ -72,7 +72,6 @@ const ServiceCard = ({ title, description, theme }) => {
 
   const lineStyles = isDark ? "bg-gray-600" : "bg-black";
   const descStyles = isDark ? "text-gray-400" : "text-gray-800";
-  const iconStyles = isDark ? "text-white" : "text-black";
 
   return (
     <div className={`${cardStyles} rounded-[2rem] p-8 md:p-10 min-h-[320px] flex flex-col justify-between transition-colors duration-300 group cursor-pointer relative overflow-hidden`}>

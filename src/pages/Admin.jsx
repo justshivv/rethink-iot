@@ -1,24 +1,52 @@
 import React, { useState } from 'react';
 import { useProjects } from '../context/ProjectContext';
-import { Trash2, Plus, Image as ImageIcon } from 'lucide-react';
+import { Trash2, Plus } from 'lucide-react';
 
 const Admin = () => {
   const { projects, addProject, deleteProject } = useProjects();
   const [formData, setFormData] = useState({ title: '', image: '', tags: '' });
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  const validateUrl = (url) => {
+    try {
+      new URL(url);
+      return true;
+    } catch {
+      return false;
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.title || !formData.image) return;
+    setError('');
+    setSuccess('');
+
+    if (!formData.title || !formData.image) {
+      setError('Title and Image URL are required.');
+      return;
+    }
+
+    if (!validateUrl(formData.image)) {
+      setError('Please enter a valid image URL.');
+      return;
+    }
 
     const newProject = {
       id: Date.now(), // Unique ID
       title: formData.title,
       image: formData.image,
-      tags: formData.tags.split(',').map(tag => tag.trim()) // Convert "UI, UX" string to array
+      tags: formData.tags.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0) // Convert "UI, UX" string to array
     };
 
     addProject(newProject);
+    setSuccess('Project added successfully!');
     setFormData({ title: '', image: '', tags: '' }); // Reset form
+
+    // Clear success message after 3 seconds
+    setTimeout(() => {
+      setSuccess('');
+    }, 3000);
   };
 
   return (
@@ -31,6 +59,19 @@ const Admin = () => {
           <h2 className="text-xl font-bold mb-6 flex items-center gap-2">
             <Plus className="text-cyan-400" /> Add New Project
           </h2>
+
+          {error && (
+            <div className="mb-4 p-4 bg-red-50 text-red-600 rounded-xl border border-red-100">
+              {error}
+            </div>
+          )}
+
+          {success && (
+            <div className="mb-4 p-4 bg-green-50 text-green-600 rounded-xl border border-green-100">
+              {success}
+            </div>
+          )}
+
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label className="block text-sm font-bold mb-2">Project Title</label>

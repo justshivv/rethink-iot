@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Services from '../components/Services';
 import Strategy from '../components/Strategy';
@@ -91,7 +90,7 @@ const Home = () => {
 
       {/* Logos Section */}
       <section className="py-24 text-center bg-white w-full">
-        <h3 className="text-3xl md:text-4xl font-bold mb-16 text-[#111]">Companies I've <br /> Worked with</h3>
+        <h3 className="text-3xl md:text-4xl font-bold mb-16 text-[#111]">Companies I&apos;ve <br /> Worked with</h3>
         <div className="flex flex-wrap justify-center gap-8 md:gap-16 px-6">
           {['NASA', 'TicTac', 'BlueSeal', 'Budget', 'Agio'].map((logo, index) => (
             <div key={index} className="w-28 h-28 md:w-40 md:h-40 rounded-full bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-shadow duration-300 flex items-center justify-center p-6 group cursor-pointer">

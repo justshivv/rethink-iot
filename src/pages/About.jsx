@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { SmoothCursor } from '../components/ui/smooth-cursor'; 
 // Import the new Cute Robot
 import CuteRobot from '../components/CuteRobot';
@@ -33,7 +32,7 @@ const About = () => {
               Just like our friendly bot here, we believe technology should be approachable, helpful, and easy to interact with.
             </p>
             <p className="text-gray-600 text-lg leading-relaxed">
-              Give him a wave! He's always watching your cursor with a thumbs up.
+              Give him a wave! He&apos;s always watching your cursor with a thumbs up.
             </p>
           </div>
 

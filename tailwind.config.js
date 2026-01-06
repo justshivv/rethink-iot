@@ -43,5 +43,5 @@ export default {
     },
   },
   plugins: [
-    require('lightswind/plugin'),],
+    import('lightswind/plugin'),],
 }
