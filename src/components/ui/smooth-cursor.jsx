@@ -8,22 +8,22 @@ import {
   AnimatePresence,
 } from "framer-motion";
 
-export const SmoothCursor = ({
-  springConfig = { damping: 25, stiffness: 300, mass: 0.5 },
-}) => {
+export const SmoothCursor = () => {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
   
-  // Spring physics for the smooth movement
+  // TIGHTER PHYSICS: Higher damping = less wobble/jitter
+  const springConfig = { damping: 50, stiffness: 400, mass: 0.8 };
   const springX = useSpring(cursorX, springConfig);
   const springY = useSpring(cursorY, springConfig);
 
+  const [isVisible, setIsVisible] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const moveCursor = (e) => {
+      // Directly update motion values (no React re-renders = smooth performance)
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
       if (!isVisible) setIsVisible(true);
@@ -31,9 +31,9 @@ export const SmoothCursor = ({
 
     const handleMouseDown = () => setIsClicking(true);
     const handleMouseUp = () => setIsClicking(false);
-
+    
     const handleMouseOver = (e) => {
-      if (e.target.closest("a, button, input, textarea, .cursor-hover")) {
+      if (e.target.closest("a, button, input, .cursor-hover")) {
         setIsHovering(true);
       } else {
         setIsHovering(false);
@@ -44,8 +44,7 @@ export const SmoothCursor = ({
     window.addEventListener("mousedown", handleMouseDown);
     window.addEventListener("mouseup", handleMouseUp);
     window.addEventListener("mouseover", handleMouseOver);
-
-    // Hide default cursor
+    
     document.body.style.cursor = "none";
 
     return () => {
@@ -62,27 +61,19 @@ export const SmoothCursor = ({
       {isVisible && (
         <motion.div
           className="fixed top-0 left-0 z-[9999] pointer-events-none"
-          style={{
-            x: springX,
-            y: springY,
-          }}
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{
-            opacity: 1,
-            scale: isClicking ? 0.8 : isHovering ? 1.2 : 1,
-            // Rotate slightly when moving can be added here if desired
-          }}
-          exit={{ opacity: 0, scale: 0 }}
+          style={{ x: springX, y: springY }}
         >
-          {/* Custom Arrow Cursor SVG matching your image */}
-          <svg
+          {/* Custom Arrow Shape */}
+          <motion.svg
             width="24"
             height="24"
             viewBox="0 0 24 24"
             fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            // Rotate -45deg so the arrow points top-left correctly like a standard cursor
-            style={{ transform: "translate(-2px, -2px) rotate(0deg)" }} 
+            // Rotate -45deg to align standard cursor angle
+            style={{ transform: "translate(-5px, -5px) rotate(0deg)" }}
+            animate={{
+              scale: isClicking ? 0.8 : isHovering ? 1.2 : 1,
+            }}
           >
             <path
               d="M5.5 3.5L11.5 19.5L14.5 13.5L20.5 10.5L5.5 3.5Z"
@@ -91,7 +82,7 @@ export const SmoothCursor = ({
               strokeWidth="1.5"
               strokeLinejoin="round"
             />
-          </svg>
+          </motion.svg>
         </motion.div>
       )}
     </AnimatePresence>

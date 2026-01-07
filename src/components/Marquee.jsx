@@ -34,7 +34,7 @@ const Marquee = () => {
   );
 
   return (
-    <div className="relative w-full z-[60]">
+    <div className="relative w-full z-[20]">
       
       {/* ANIMATED GRADIENT BACKGROUND */}
       <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-lime-400 to-purple-400 animate-gradient-x opacity-90" />
