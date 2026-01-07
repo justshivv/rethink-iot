@@ -12,10 +12,16 @@ import CodeTerminal from '../components/CodeTerminal';
 // Import the new Button
 import DiscoverButton from '../components/DiscoverButton';
 import { SmoothCursor } from '../components/ui/smooth-cursor';
+import { CLIENT_AVATARS, COMPANY_LOGOS } from '../lib/constants';
+import { Helmet } from 'react-helmet-async';
 
 const Home = () => {
   return (
     <div className="w-full">
+      <Helmet>
+        <title>Rethink IoT - Designing for Amazing People</title>
+        <meta name="description" content="Designing user interfaces for over 10 years as visual designer. We build smart, connected experiences." />
+      </Helmet>
       <SmoothCursor
         size={25}
         color="blue"
@@ -56,9 +62,9 @@ const Home = () => {
 
               <div className="flex items-center gap-3">
                 <div className="flex -space-x-4">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="w-10 h-10 rounded-full border-2 border-white overflow-hidden bg-gray-200">
-                      <img src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="client" className="w-full h-full object-cover grayscale" />
+                  {CLIENT_AVATARS.map((client) => (
+                    <div key={client.id} className="w-10 h-10 rounded-full border-2 border-white overflow-hidden bg-gray-200">
+                      <img src={client.image} alt={client.alt} className="w-full h-full object-cover grayscale" />
                     </div>
                   ))}
                 </div>
@@ -93,7 +99,7 @@ const Home = () => {
       <section className="py-24 text-center bg-white w-full">
         <h3 className="text-3xl md:text-4xl font-bold mb-16 text-[#111]">Companies I've <br /> Worked with</h3>
         <div className="flex flex-wrap justify-center gap-8 md:gap-16 px-6">
-          {['NASA', 'TicTac', 'BlueSeal', 'Budget', 'Agio'].map((logo, index) => (
+          {COMPANY_LOGOS.map((logo, index) => (
             <div key={index} className="w-28 h-28 md:w-40 md:h-40 rounded-full bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-shadow duration-300 flex items-center justify-center p-6 group cursor-pointer">
               <span className="font-black text-lg md:text-2xl text-gray-800 group-hover:scale-110 transition-transform">
                 {logo}

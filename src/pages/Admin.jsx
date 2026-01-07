@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useProjects } from '../context/ProjectContext';
 import { Trash2, Plus, Image as ImageIcon } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 
 const Admin = () => {
   const { projects, addProject, deleteProject } = useProjects();
@@ -9,6 +10,14 @@ const Admin = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.title || !formData.image) return;
+
+    // Basic URL validation
+    try {
+      new URL(formData.image);
+    } catch (_) {
+      alert("Please enter a valid Image URL (must start with http:// or https://)");
+      return;
+    }
 
     const newProject = {
       id: Date.now(), // Unique ID
@@ -21,8 +30,18 @@ const Admin = () => {
     setFormData({ title: '', image: '', tags: '' }); // Reset form
   };
 
+  const handleDelete = (id) => {
+    if (window.confirm("Are you sure you want to delete this project?")) {
+      deleteProject(id);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 pt-32 px-6">
+      <Helmet>
+        <title>Admin Panel - Rethink IoT</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold mb-8">Project Admin Panel</h1>
         
@@ -87,7 +106,7 @@ const Admin = () => {
                 </div>
               </div>
               <button 
-                onClick={() => deleteProject(project.id)}
+                onClick={() => handleDelete(project.id)}
                 className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
               >
                 <Trash2 size={20} />

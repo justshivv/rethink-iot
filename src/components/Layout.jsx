@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import Marquee from './Marquee';
+import logo from '../assets/img/logo-r2.png';
 
 // 1. THE CREATIVE CONTACT BUTTON COMPONENT
 const ContactButton = () => {
@@ -105,7 +106,7 @@ const Navbar = () => {
         {/* 1. LOGO IMAGE (Replaced Text) */}
         <Link to="/" className="shrink-0 flex items-center">
           <img 
-            src="/src/assets/img/logo-r2.png" 
+            src={logo}
             alt="Rethink IoT Logo" 
             className="h-10 w-auto object-contain" // Adjust h-10 to fit your preference
           />
@@ -163,7 +164,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
-          <p>© 2026 Rethink IoT. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Rethink IoT. All rights reserved.</p>
           <div className="flex gap-6">
              <a href="#" className="hover:text-black">Privacy Policy</a>
              <a href="#" className="hover:text-black">Terms of Service</a>

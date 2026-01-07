@@ -3,10 +3,16 @@ import { motion } from 'framer-motion';
 import { SmoothCursor } from '../components/ui/smooth-cursor'; 
 // Import the new Cute Robot
 import CuteRobot from '../components/CuteRobot';
+import { ABOUT_VALUES } from '../lib/constants';
+import { Helmet } from 'react-helmet-async';
 
 const About = () => {
   return (
     <div className="w-full bg-slate-50 min-h-screen">
+      <Helmet>
+        <title>About Us - Rethink IoT</title>
+        <meta name="description" content="We are a team of dedicated designers and engineers building the future of IoT." />
+      </Helmet>
       <SmoothCursor />
 
       {/* HEADER SECTION */}
@@ -48,11 +54,11 @@ const About = () => {
       {/* MORE CONTENT */}
       <section className="max-w-[1400px] mx-auto px-6 py-24">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {['Vision', 'Mission', 'Values'].map((item) => (
-                <div key={item} className="p-8 bg-white rounded-3xl shadow-sm border border-gray-100">
-                    <h3 className="text-2xl font-bold mb-4">{item}</h3>
+            {ABOUT_VALUES.map((item) => (
+                <div key={item.title} className="p-8 bg-white rounded-3xl shadow-sm border border-gray-100">
+                    <h3 className="text-2xl font-bold mb-4">{item.title}</h3>
                     <p className="text-gray-500">
-                        We aim to make IoT accessible to everyone through smart design and robust engineering.
+                        {item.description}
                     </p>
                 </div>
             ))}

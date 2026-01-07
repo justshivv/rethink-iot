@@ -3,6 +3,7 @@ import { ReactLenis } from 'lenis/react';
 import { useTransform, motion, useScroll } from 'framer-motion';
 import { useProjects } from '../context/ProjectContext';
 import { ArrowRight } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 
 export default function Work() {
   const container = useRef(null);
@@ -18,6 +19,10 @@ export default function Work() {
 
   return (
     <ReactLenis root>
+      <Helmet>
+        <title>Our Work - Rethink IoT</title>
+        <meta name="description" content="Explore our selected works and case studies in IoT and product design." />
+      </Helmet>
       <main className="bg-black w-full" ref={container}>
         
         {/* Header Section */}
@@ -107,7 +112,14 @@ const Card = ({
           <div className="w-full md:w-[40%] flex flex-col justify-center order-2 md:order-1">
             <p className="text-white/80 text-lg font-medium mb-6 uppercase tracking-wider">{description}</p>
             <span className="flex items-center gap-2">
-              <a href="#" className="underline cursor-pointer font-bold text-white hover:opacity-80 transition text-xl">
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  alert("Case study coming soon!");
+                }}
+                className="underline cursor-pointer font-bold text-white hover:opacity-80 transition text-xl"
+              >
                 View Case Study
               </a>
               <ArrowRight size={20} className="text-white" />
